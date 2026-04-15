@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPSS Exam Prep — EUR International Psychology</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg2: #1a1815;
+    --bg3: #222018;
+    --gold: #c9a96e;
+    --gold-dim: #8a6e3e;
+    --gold-bright: #e8c98a;
+    --text: #e8e0d0;
+    --text-dim: #9a9080;
+    --text-muted: #5a5448;
+    --border: #2e2b24;
+    --border-gold: #4a3e28;
+    --blue-dim: #1e3a50;
+    --green-dim: #1a3824;
+    --red-dim: #3a1818;
+    --purple-dim: #2a2240;
+    --teal-dim: #1a3830;
+    --coral-dim: #3a2018;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; line-height: 1.7; }
+
+  /* HEADER */
+  header { padding: 2.5rem 2rem 2rem; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+  header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 70%); pointer-events: none; }
+  .header-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--gold-dim); text-transform: uppercase; margin-bottom: 0.5rem; }
+  header h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 500; color: var(--gold); line-height: 1.2; margin-bottom: 0.4rem; }
+  header p { font-size: 13px; color: var(--text-dim); }
+  .header-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(201,169,110,0.1); border: 1px solid var(--border-gold); border-radius: 4px; padding: 3px 10px; font-size: 11px; color: var(--gold-dim); margin-top: 1rem; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; }
+
+  /* TABS */
+  .tabs-bar { display: flex; gap: 0; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+  .tabs-bar::-webkit-scrollbar { display: none; }
+  .tab-btn { padding: 1rem 1.5rem; border: none; background: none; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 400; cursor: pointer; white-space: nowrap; position: relative; transition: color 0.2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab-btn:hover { color: var(--text-dim); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); font-weight: 500; }
+  .tab-num { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--bg3); font-size: 10px; text-align: center; line-height: 18px; margin-right: 6px; font-family: 'DM Mono', monospace; }
+  .tab-btn.active .tab-num { background: rgba(201,169,110,0.15); color: var(--gold); }
+
+  /* PANELS */
+  .panel { display: none; padding: 2rem; max-width: 1100px; }
+  .panel.active { display: block; }
+  .panel-intro { font-size: 13px; color: var(--text-dim); margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); line-height: 1.7; }
+
+  /* BADGES */
+  .badge { display: inline-block; font-family: 'DM Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 500; letter-spacing: 0.02em; }
+  .b-blue   { background: var(--blue-dim);   color: #7ab8dc; border: 1px solid #1e4a6a; }
+  .b-green  { background: var(--green-dim);  color: #7aba8a; border: 1px solid #1a4a2a; }
+  .b-amber  { background: rgba(201,169,110,0.12); color: var(--gold); border: 1px solid var(--border-gold); }
+  .b-red    { background: var(--red-dim);    color: #c08080; border: 1px solid #5a2222; }
+  .b-purple { background: var(--purple-dim); color: #aa9acc; border: 1px solid #3a2a60; }
+  .b-teal   { background: var(--teal-dim);   color: #7acaba; border: 1px solid #1a4840; }
+  .b-coral  { background: var(--coral-dim);  color: #d09878; border: 1px solid #5a2810; }
+  .b-pink   { background: #2a1828;           color: #c08aa0; border: 1px solid #5a2848; }
+
+  /* SHARED COMPONENTS */
+  .tip-box   { background: rgba(201,169,110,0.06); border-left: 3px solid var(--gold-dim); padding: 8px 12px; font-size: 12px; color: var(--text-dim); margin-top: 10px; border-radius: 0 4px 4px 0; line-height: 1.6; }
+  .warn-inline { background: rgba(160,80,80,0.08); border-left: 3px solid #a05050; padding: 8px 12px; font-size: 12px; color: #c08080; margin-top: 10px; border-radius: 0 4px 4px 0; line-height: 1.6; }
+  .path-pill { display: inline-block; background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 4px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold-dim); margin-bottom: 12px; letter-spacing: 0.03em; }
+  .arrow { color: var(--text-muted); margin: 0 3px; }
+  .steps { margin: 8px 0; }
+  .step { display: flex; gap: 10px; margin: 6px 0; align-items: flex-start; }
+  .step-n { width: 20px; height: 20px; border-radius: 50%; background: rgba(201,169,110,0.12); color: var(--gold-dim); display: flex; align-items: center; justify-content: center; font-size: 10px; font-family: 'DM Mono', monospace; flex-shrink: 0; margin-top: 2px; }
+  .step-txt { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .step-txt strong { color: var(--text); font-weight: 500; }
+  .code-inline { background: var(--bg3); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; font-family: 'DM Mono', monospace; font-size: 11px; color: #7acaba; }
+  .warn-box { background: rgba(160,80,80,0.08); border: 1px solid rgba(160,80,80,0.3); border-radius: 6px; padding: 10px 14px; font-size: 13px; color: #c08080; margin-top: 1.5rem; line-height: 1.6; }
+  .warn-box strong { color: #d09090; }
+
+  /* ── PANEL 1: DECIDE ── */
+  .decision-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
+  .dec-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; transition: border-color 0.2s, background 0.2s; }
+  .dec-card:hover { border-color: var(--border-gold); background: var(--bg3); }
+  .dec-kw { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; font-style: italic; }
+  .dec-proc { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 500; color: var(--gold); margin-bottom: 6px; }
+
+  .distinctions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 1rem; }
+  .dist-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+  .dist-title { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--gold); margin-bottom: 8px; }
+  .dist-row { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0; font-size: 12px; }
+  .dist-side { flex: 1; background: var(--bg3); border-radius: 4px; padding: 6px 8px; line-height: 1.5; }
+  .dist-side .label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); display: block; margin-bottom: 2px; text-transform: uppercase; }
+  .dist-side .val { color: var(--text-dim); }
+
+  .vs-divider { color: var(--text-muted); font-size: 11px; font-family: 'DM Mono', monospace; padding-top: 14px; }
+
+  /* ── PANEL 2: RECIPES ── */
+  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+  .recipe-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color 0.2s; }
+  .recipe-card:hover { border-color: var(--border-gold); }
+  .recipe-header { display: flex; align-items: center; gap: 12px; padding: 1rem 1.25rem 0.75rem; border-bottom: 1px solid var(--border); }
+  .recipe-icon { width: 36px; height: 36px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .recipe-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: var(--gold); line-height: 1.2; }
+  .recipe-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-style: italic; }
+  .recipe-body { padding: 1rem 1.25rem; }
+
+  /* ── PANEL 3: EXAM ── */
+  .q-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; }
+  .q-card.open { border-color: var(--border-gold); }
+  .q-header { display: flex; gap: 12px; align-items: flex-start; padding: 1rem 1.25rem; cursor: pointer; user-select: none; transition: background 0.2s; }
+  .q-header:hover { background: var(--bg3); }
+  .q-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(201,169,110,0.12); color: var(--gold-dim); display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 12px; flex-shrink: 0; transition: background 0.2s, color 0.2s; }
+  .q-card.open .q-num { background: rgba(201,169,110,0.2); color: var(--gold); }
+  .q-title-wrap { flex: 1; }
+  .q-title { font-size: 14px; color: var(--text); line-height: 1.5; font-weight: 400; }
+  .q-title strong { color: var(--gold-bright); font-weight: 500; }
+  .q-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-style: italic; }
+  .q-chevron { color: var(--text-muted); font-size: 12px; transition: transform 0.25s; margin-top: 4px; flex-shrink: 0; }
+  .q-card.open .q-chevron { transform: rotate(180deg); color: var(--gold-dim); }
+  .q-body { display: none; padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--border); }
+  .q-body.open { display: block; padding-top: 1rem; }
+
+  /* ── PANEL 4: CHEATSHEET ── */
+  .cheat-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 500; color: var(--gold); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+  .cheat-section { margin-bottom: 2rem; }
+  .danger-list { display: flex; flex-direction: column; gap: 8px; }
+  .danger-item { display: flex; gap: 12px; align-items: flex-start; background: rgba(160,80,80,0.06); border: 1px solid rgba(160,80,80,0.2); border-radius: 6px; padding: 10px 14px; }
+  .danger-icon { width: 22px; height: 22px; border-radius: 50%; background: rgba(160,80,80,0.2); color: #c08080; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; font-family: 'DM Mono', monospace; margin-top: 1px; }
+  .danger-txt { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+  .danger-txt strong { color: #d09090; }
+
+  .checklist { display: flex; flex-direction: column; gap: 6px; }
+  .check-item { display: flex; gap: 10px; align-items: flex-start; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .check-icon { width: 18px; height: 18px; border: 1px solid var(--border-gold); border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+  .check-item strong { color: var(--gold-dim); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead tr { background: var(--bg3); }
+  thead th { padding: 8px 12px; text-align: left; font-weight: 500; color: var(--text-dim); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'DM Mono', monospace; border-bottom: 1px solid var(--border); }
+  tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody td:first-child { color: var(--text-muted); font-style: italic; }
+  tbody td:last-child { color: var(--text-dim); }
+  .danger-row td { background: rgba(160,80,80,0.05); }
+  .danger-row td:last-child { color: #c08080; }
+
+  .final-tip { background: rgba(201,169,110,0.06); border: 1px solid var(--border-gold); border-radius: 8px; padding: 1.25rem; margin-top: 1.5rem; font-size: 14px; color: var(--text-dim); line-height: 1.7; }
+  .final-tip strong { color: var(--gold); }
+
+  .section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin: 2rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .panel { padding: 1.25rem; }
+    .recipe-grid, .decision-grid, .distinctions-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 0.75rem 1rem; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">EUR · International Psychology · Methods &amp; Statistics</div>
+  <h1>SPSS Exam Preparation</h1>
+  <p>Every procedure from both practical guides, every step, every practice question.</p>
+  <div class="header-badge">&#9711; visual learner edition &nbsp;·&nbsp; SPSS Practical Guide + Guide Set 2</div>
+</header>
+
+<nav class="tabs-bar">
+  <button class="tab-btn active" onclick="switchTab('decide', this)"><span class="tab-num">1</span>Which procedure?</button>
+  <button class="tab-btn" onclick="switchTab('recipes', this)"><span class="tab-num">2</span>Step-by-step recipes</button>
+  <button class="tab-btn" onclick="switchTab('exam', this)"><span class="tab-num">3</span>Practice exam walkthrough</button>
+  <button class="tab-btn" onclick="switchTab('cheat', this)"><span class="tab-num">4</span>Exam day cheatsheet</button>
+</nav>
+
+<!-- ═══════════ PANEL 1: DECIDE ═══════════ -->
+<div id="decide" class="panel active">
+  <p class="panel-intro">Read the question keywords → match to the right procedure. All procedures from both guides are included below.</p>
+
+  <div class="decision-grid">
+    <div class="dec-card">
+      <div class="dec-kw">"how often", "what percentage", "distribution", "how many participants scored…"</div>
+      <div class="dec-proc">Frequencies</div>
+      <span class="badge b-blue">Analyze → Descriptive Stats → Frequencies</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"list individual scores", "show raw data per case", "for each participant show their value"</div>
+      <div class="dec-proc">Case Summaries</div>
+      <span class="badge b-green">Analyze → Reports → Case Summaries</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"mean / SD for a subgroup", "for males only", "per education level", one group condition</div>
+      <div class="dec-proc">Split File + Descriptives</div>
+      <span class="badge b-green">Data → Split File → then Analyze</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"mean for group X <em>and</em> condition Y simultaneously", two filters at once</div>
+      <div class="dec-proc">Select Cases (compound)</div>
+      <span class="badge b-amber">Data → Select Cases → If: A=1 &amp; B=0</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"compare averages across groups", "mean per group", "does score differ between…"</div>
+      <div class="dec-proc">Compare Means</div>
+      <span class="badge b-blue">Analyze → Compare Means → Means</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"z-score of participant ID X", "standardise", "how many SDs above mean", "outlier"</div>
+      <div class="dec-proc">Z-scores (Descriptives)</div>
+      <span class="badge b-purple">Analyze → Descriptives → tick Save standardised</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"recode into categories", "reverse score", "negatively worded item", "collapse groups"</div>
+      <div class="dec-proc">Recode into Different Variables</div>
+      <span class="badge b-teal">Transform → Recode → Different Variables</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"compute total / mean score", "composite score", "sum the items", "combine items"</div>
+      <div class="dec-proc">Compute Variable</div>
+      <span class="badge b-green">Transform → Compute Variable</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"how many symptoms per participant", "count how many times value X appears per person"</div>
+      <div class="dec-proc">Count Values Within Cases</div>
+      <span class="badge b-teal">Transform → Count Values Within Cases</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"check normality", "test assumptions", "is the distribution normal", "explore the data", "before running a t-test"</div>
+      <div class="dec-proc">Explore</div>
+      <span class="badge b-amber">Analyze → Descriptive Stats → Explore</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"what value belongs to the Nth percentile", "quartile", "median value at percentile"</div>
+      <div class="dec-proc">Frequencies → Percentiles</div>
+      <span class="badge b-blue">Analyze → Frequencies → Statistics → Percentiles</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"which percentile does participant X's score belong to", "rank order", "rank the participants"</div>
+      <div class="dec-proc">Rank Cases</div>
+      <span class="badge b-amber">Transform → Rank Cases → Fractional rank %</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"how many scored above X on BOTH tests", "number meeting two criteria"</div>
+      <div class="dec-proc">Select Cases → count N</div>
+      <span class="badge b-coral">var1 > X &amp; var2 > X → count Valid N</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"relationship between two categorical variables", "% within group", "cross-tabulation", "chi-square"</div>
+      <div class="dec-proc">Crosstabs</div>
+      <span class="badge b-purple">Analyze → Descriptive Stats → Crosstabs</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"test difference between two DIFFERENT groups", "t-score", "independent groups", "males vs females"</div>
+      <div class="dec-proc">Independent Samples T-test</div>
+      <span class="badge b-red">Analyze → Compare Means → Ind. Samples T-test</span>
+    </div>
+    <div class="dec-card">
+      <div class="dec-kw">"before and after", "pre-test post-test", "same participants measured twice", "did scores change", "within-subjects"</div>
+      <div class="dec-proc">Paired Samples T-test</div>
+      <span class="badge b-pink">Analyze → Compare Means → Paired-Samples T-test</span>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>⚠ Always check:</strong> Is Split File ON? Look at the bottom status bar of SPSS — it says "Split File On". Turn it off after every subgroup analysis or all subsequent output will be wrong.
+  </div>
+
+  <div class="section-label" style="margin-top:2rem">Key distinctions — from the guides</div>
+  <div class="distinctions-grid">
+    <div class="dist-card">
+      <div class="dist-title">Independent vs Paired T-test</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Independent</span><span class="val">DIFFERENT people in each group (e.g. males vs females, control vs treatment)</span></div>
+        <div class="vs-divider">vs</div>
+        <div class="dist-side"><span class="label">Paired</span><span class="val">SAME people measured TWICE (before/after, pre/post, two conditions)</span></div>
+      </div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-title">Recode vs Compute</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Recode</span><span class="val">CHANGING existing values (reverse scores, collapse into categories)</span></div>
+        <div class="vs-divider">vs</div>
+        <div class="dist-side"><span class="label">Compute</span><span class="val">CREATING a new variable from a formula (sum, mean of items)</span></div>
+      </div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-title">Explore vs Frequencies</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Explore</span><span class="val">NORMALITY CHECK + full detail (Shapiro-Wilk, skewness, kurtosis, boxplot)</span></div>
+        <div class="vs-divider">vs</div>
+        <div class="dist-side"><span class="label">Frequencies</span><span class="val">COUNTS + distribution + percentiles — not for normality testing</span></div>
+      </div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-title">Crosstabs vs Compare Means</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Crosstabs</span><span class="val">BOTH variables are categorical (nominal/ordinal) → frequencies, %</span></div>
+        <div class="vs-divider">vs</div>
+        <div class="dist-side"><span class="label">Compare Means</span><span class="val">Continuous OUTCOME + categorical GROUP → means and SDs</span></div>
+      </div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-title">Levene's Test (Independent T-test)</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Sig. &gt; .05</span><span class="val">Equal variances assumed → use TOP row of output</span></div>
+        <div class="vs-divider">→</div>
+        <div class="dist-side"><span class="label">Sig. &lt; .05</span><span class="val">Equal variances NOT assumed → use BOTTOM row of output</span></div>
+      </div>
+    </div>
+    <div class="dist-card">
+      <div class="dist-title">Shapiro-Wilk (Explore)</div>
+      <div class="dist-row">
+        <div class="dist-side"><span class="label">Sig. &gt; .05</span><span class="val">Data IS normal → proceed with parametric test (counterintuitive!)</span></div>
+        <div class="vs-divider">→</div>
+        <div class="dist-side"><span class="label">Sig. &lt; .05</span><span class="val">Data is NOT normal → consider non-parametric alternative</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; padding:1rem; background:var(--bg2); border:1px solid var(--border); border-radius:8px;">
+    <div style="font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--gold); margin-bottom:10px;">Q8 vs Q9 — the most common mix-up</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+      <div style="background:var(--bg3); border-radius:6px; padding:10px 12px;">
+        <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Q8 type</div>
+        <div style="font-size:13px; color:var(--text-dim); font-style:italic; margin-bottom:8px;">"What value belongs to the 25th percentile?"</div>
+        <div style="font-size:12px; color:var(--gold-dim);">→ Frequencies → Statistics → add percentile 25</div>
+      </div>
+      <div style="background:var(--bg3); border-radius:6px; padding:10px 12px;">
+        <div style="font-size:11px; font-family:'DM Mono',monospace; color:var(--text-muted); margin-bottom:6px; text-transform:uppercase;">Q9 type</div>
+        <div style="font-size:13px; color:var(--text-dim); font-style:italic; margin-bottom:8px;">"Which percentile does score X belong to?"</div>
+        <div style="font-size:12px; color:var(--gold-dim);">→ Transform → Rank Cases → Fractional rank %</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ PANEL 2: RECIPES ═══════════ -->
+<div id="recipes" class="panel">
+  <p class="panel-intro">Full step-by-step instructions for every procedure in both SPSS guides. Includes When &amp; Why, exact menu path, steps, expected output, exam keywords, and teaching tips.</p>
+
+  <div class="section-label">From SPSS Practical Guide (Set 1)</div>
+  <div class="recipe-grid">
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,127,165,0.15)">📊</div><div><div class="recipe-title">Frequencies</div><div class="recipe-sub">distributions · how often · percentages · percentiles</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Descriptive Statistics <span class="arrow">→</span> Frequencies</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move variable(s) into the <strong>Variable(s)</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Click <strong>Statistics</strong> → tick Mean, Median, Mode, SD; for percentiles type the number (e.g. 25) → Add → Continue</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Charts</strong> → choose Histogram (scale) or Bar Chart (nominal/ordinal) → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click <strong>OK</strong> → read the Statistics table in Output Viewer</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "how often", "distribution", "what % of participants", "describe the sample". Cumulative % = "what proportion scored this value or lower".</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,138,90,0.15)">📋</div><div><div class="recipe-title">Case Summaries</div><div class="recipe-sub">list individual cases · show raw scores per participant</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Reports <span class="arrow">→</span> Case Summaries</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move the variable(s) you want to display into the <strong>Variables</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Optionally add a grouping variable in <strong>Grouping Variable(s)</strong> to show summaries per group</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Tick <strong>"Show case numbers"</strong> to identify each row</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click <strong>OK</strong> → table shows each case (row) with its values, plus Total N at the bottom</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "list all cases", "show individual scores", "for each participant". Think of it as a printed class register — every student's mark is shown individually. It does NOT summarise; it shows everything.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,127,165,0.15)">⚖️</div><div><div class="recipe-title">Compare Means</div><div class="recipe-sub">mean and SD per group in one table</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Compare Means <span class="arrow">→</span> Means</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move the <strong>outcome variable</strong> to <strong>Dependent List</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move the <strong>grouping variable</strong> to <strong>Independent List</strong></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click Options → confirm Mean, N, SD are in Cell Statistics → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click <strong>OK</strong> → table shows mean, N, and SD for each group</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "mean difference", "compare groups", "average per group", "N per group". Use this before running a t-test — you're just looking at numbers, not testing significance.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,154,138,0.15)">🔄</div><div><div class="recipe-title">Recode into Different Variables</div><div class="recipe-sub">create categories · reverse scores · collapse groups</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Transform <span class="arrow">→</span> Recode into Different Variables</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move the original variable into <strong>Input Variable → Output Variable</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Type a new name in <strong>Output Variable Name</strong> → click <strong>Change</strong></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Old and New Values</strong></div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">For ranges: click "Range" → e.g. 1 through 10 → New value: 1 → Add. Repeat for all categories.</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">For reversing (1–5 scale): old 1 → new 5, old 2 → new 4, old 3 → new 3, etc.</div></div>
+          <div class="step"><div class="step-n">6</div><div class="step-txt">Click Continue → OK → check <strong>Data View</strong> for new column</div></div>
+        </div>
+        <div class="warn-inline">ALWAYS use "Different Variables" — never overwrite the original. Nothing appears in Output Viewer; check Data View only.</div>
+        <div class="tip-box">📌 Keywords: "reverse score", "recode", "negatively worded item", "create categories", "collapse groups into".</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,138,90,0.15)">🧮</div><div><div class="recipe-title">Compute Variable</div><div class="recipe-sub">total scores · mean of items · composite variables</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Transform <span class="arrow">→</span> Compute Variable</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Type a name in <strong>Target Variable</strong> (e.g. <span class="code-inline">anxiety_total</span>)</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">In <strong>Numeric Expression</strong> type your formula</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Mean: <span class="code-inline">MEAN(item1, item2, item3)</span> — handles missing values automatically</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Sum: <span class="code-inline">SUM(item1, item2, item3)</span> &nbsp;·&nbsp; Manual mean: <span class="code-inline">(item1 + item2 + item3) / 3</span></div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Click OK → new variable appears in <strong>Data View</strong> (not Output Viewer!)</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "calculate a total score", "create a composite", "sum the items", "compute the mean of", "scale score". Use MEAN() not manual division — it handles missing data automatically.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,154,138,0.15)">🔢</div><div><div class="recipe-title">Count Values Within Cases</div><div class="recipe-sub">count how many times a value appears per person</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Transform <span class="arrow">→</span> Count Values Within Cases</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Type a name in <strong>Target Variable</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move all the variables to count across into the <strong>Variables</strong> box</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Define Values</strong> → specify the value(s) to count (e.g. value = 1) → Add → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click OK → new variable in <strong>Data View</strong> shows the count per row (case)</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "how many times", "number of items endorsed", "count occurrences", "how many symptoms does each participant have". Counts per ROW (per person), not per column (per variable).</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,138,90,0.15)">✂️</div><div><div class="recipe-title">Split File</div><div class="recipe-sub">run any analysis separately per group</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Data <span class="arrow">→</span> Split File</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Select <strong>"Organize output by groups"</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move grouping variable (e.g. gender) to <strong>Groups Based on</strong></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click OK → status bar shows <strong>Split File On</strong></div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Run your analysis → output repeats for each group separately</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt"><strong>TURN OFF:</strong> Data → Split File → "Analyze all cases" → OK</div></div>
+        </div>
+        <div class="warn-inline">Always turn Split File off after use. Forgetting this is the #1 SPSS exam mistake — every subsequent analysis stays split.</div>
+        <div class="tip-box">📌 Keywords: "separately for each group", "for males and females separately". Think of it as a divider in a filing cabinet — everything after gets sorted into separate folders.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(122,106,170,0.15)">📐</div><div><div class="recipe-title">Z-scores (save standardised values)</div><div class="recipe-sub">z-score for a specific participant · outlier detection</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Descriptive Statistics <span class="arrow">→</span> Descriptives</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move variable(s) into the <strong>Variable(s)</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Tick <strong>"Save standardized values as variables"</strong> checkbox at bottom</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click OK → new column <strong>Z[varname]</strong> appears in Data View</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Find the requested participant ID row → read their Z value</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">To show more decimals: Variable View → find Z variable → change Decimals to 5</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "standardise", "z-score", "how many SDs above/below mean", "outlier". Z = 0 → score equals mean. Z = +1 → one SD above mean. |Z| &gt; 3.29 → extreme outlier. Output: Data View only.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-label">From SPSS Guide Set 2</div>
+  <div class="recipe-grid">
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(201,169,110,0.15)">🔍</div><div><div class="recipe-title">Explore</div><div class="recipe-sub">normality check · Shapiro-Wilk · full descriptives with plots</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Descriptive Statistics <span class="arrow">→</span> Explore</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move your continuous variable(s) to the <strong>Dependent List</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Optionally move a grouping variable to the <strong>Factor List</strong> to get stats per group</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Plots</strong> → tick <strong>"Normality plots with tests"</strong> → tick Histogram</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Under Display: select <strong>"Both"</strong> (Statistics + Plots)</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Click Continue → OK</div></div>
+        </div>
+        <div class="tip-box">📌 Output includes: Descriptives (mean, median, SD, skewness, kurtosis), percentiles table, Shapiro-Wilk test, histogram, Q-Q plot, boxplot (outliers). Shapiro-Wilk: <strong>Sig. &gt; .05 = data IS normal</strong> (keep parametric test). Sig. &lt; .05 = NOT normal. Use Shapiro-Wilk when N &lt; 50.</div>
+        <div style="background:rgba(201,169,110,0.06); border-left:3px solid #8a6e3e; padding:8px 12px; font-size:12px; color:var(--text-dim); margin-top:10px; border-radius:0 4px 4px 0; line-height:1.6;">📌 Keywords: "check normality", "test assumptions", "before running a t-test", "is the distribution normal", "explore the data", "outliers".</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(201,169,110,0.15)">📦</div><div><div class="recipe-title">Rank Cases</div><div class="recipe-sub">which percentile does a score belong to · rank order</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Transform <span class="arrow">→</span> Rank Cases</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move variable (e.g. IQ score) into the <strong>Variable(s)</strong> box</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Under <strong>"Assign Rank 1 to"</strong>: choose Smallest value (ascending) or Largest value (descending)</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Rank Types</strong> → tick <strong>Fractional rank as %</strong> (for percentile questions) → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click OK → new variable <strong>P[varname]</strong> (fractional %) or <strong>R[varname]</strong> (rank position) appears in Data View</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Find the requested participant ID → read their value → round as required</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "rank the participants", "rank order", "which percentile does this score belong to". Tied scores get the average of the ranks they would have occupied (e.g. two people sharing 4th and 5th both get rank 4.5). Output: Data View only.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(122,106,170,0.15)">📋</div><div><div class="recipe-title">Crosstabs</div><div class="recipe-sub">two categorical variables · percentages within groups · chi-square</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Descriptive Statistics <span class="arrow">→</span> Crosstabs</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move one categorical variable to <strong>Row(s)</strong>, the other to <strong>Column(s)</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Click <strong>Statistics</strong> → tick Chi-Square if significance test is needed</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Cells</strong> → tick Observed counts + Row %, Column %, and/or Total % as needed</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click Continue → OK</div></div>
+        </div>
+        <div class="tip-box">📌 Row % = "of all people in this row, what % are in each column?" Column % = opposite direction. Chi-Square assumption: all expected cell counts should be ≥ 5. Check Expected Count table. Keywords: "contingency table", "cross-tabulation", "chi-square", "is there an association".</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(160,80,80,0.15)">📉</div><div><div class="recipe-title">Independent Samples T-test</div><div class="recipe-sub">test mean difference between two separate groups</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Compare Means <span class="arrow">→</span> Independent-Samples T Test</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Move the <strong>continuous outcome variable</strong> into <strong>Test Variable(s)</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move the <strong>grouping variable</strong> into <strong>Grouping Variable</strong></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Define Groups</strong> → enter the two group codes (e.g. 1 and 2) → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click OK → check <strong>Levene's Test</strong> first: Sig. &gt; .05 → TOP row · Sig. &lt; .05 → BOTTOM row</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Read the <strong>t value</strong>, df, and Sig. (2-tailed) from the correct row</div></div>
+        </div>
+        <div class="tip-box">📌 Keywords: "do two groups differ", "compare males and females", "independent groups", "between-subjects". Report: t(df) = value, p = value. Output also gives Group Statistics (N, Mean, SD per group). NEVER skip Levene's!</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(160,80,120,0.15)">🔗</div><div><div class="recipe-title">Paired Samples T-test</div><div class="recipe-sub">same participants measured twice · before/after · pre-post</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Analyze <span class="arrow">→</span> Compare Means <span class="arrow">→</span> Paired-Samples T Test</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Click the <strong>first variable</strong> (e.g. pre-test score) → then <strong>Ctrl+click</strong> the <strong>second variable</strong> (e.g. post-test score)</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Click the arrow → both variables move as a pair into <strong>Paired Variables</strong></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>OK</strong></div></div>
+        </div>
+        <div style="background:rgba(201,169,110,0.06); border-left:3px solid #8a6e3e; padding:8px 12px; font-size:12px; color:var(--text-dim); margin-top:10px; border-radius:0 4px 4px 0; line-height:1.6;">Output: <strong>Paired Samples Statistics</strong> (mean, N, SD per variable) · <strong>Paired Samples Correlations</strong> · <strong>Paired Samples Test</strong> table (mean difference, SD of difference, 95% CI, t, df, Sig. 2-tailed). If Sig. &lt; .05 → significant change.</div>
+        <div class="tip-box">📌 Keywords: "before and after", "pre-test post-test", "same participants measured twice", "within-subjects", "did scores change significantly". Key rule: SAME people twice = Paired · DIFFERENT people = Independent.</div>
+      </div>
+    </div>
+
+    <div class="recipe-card">
+      <div class="recipe-header"><div class="recipe-icon" style="background:rgba(74,127,165,0.15)">🔍</div><div><div class="recipe-title">Select Cases</div><div class="recipe-sub">filter to subgroup · compound conditions · count N</div></div></div>
+      <div class="recipe-body">
+        <div class="path-pill">Data <span class="arrow">→</span> Select Cases</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Select <strong>"If condition is satisfied"</strong> → click <strong>If...</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Type your condition: e.g. <span class="code-inline">edu = 2 &amp; remedial = 0</span> or <span class="code-inline">geo > 5 &amp; hist > 5</span></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Continue → OK → unselected rows show a diagonal slash in Data View</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Run your analysis → only selected cases are included</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt"><strong>TURN OFF:</strong> Data → Select Cases → "All cases" → OK</div></div>
+        </div>
+        <div class="tip-box">📌 To count cases meeting criteria: after selecting, run Frequencies on any variable and read Valid N. The &amp; operator means BOTH conditions must be true. Always turn off after use.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ PANEL 3: EXAM ═══════════ -->
+<div id="exam" class="panel">
+  <p class="panel-intro">All 10 questions from the 2019–2020 practice exam. Cover the steps and try to recall the procedure yourself first — then click to reveal. Active recall &gt; passive re-reading.</p>
+
+  <div id="exam-accordion">
+
+    <div class="q-card" id="q1">
+      <div class="q-header" onclick="toggleQ('q1')">
+        <div class="q-num">1</div>
+        <div class="q-title-wrap"><div class="q-title">What is the <strong>mean grade</strong> on the final Dutch exam? <em>(2 decimal places)</em></div><div class="q-meta">Dataset 1 · 200 Dutch high school students</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-blue" style="margin-bottom:12px;display:inline-block">Descriptives or Frequencies</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Analyze → Descriptive Statistics → <strong>Descriptives</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move the grade variable into Variable(s) → OK</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Read the <strong>Mean</strong> from the output table to 2 decimal places</div></div>
+        </div>
+        <div class="tip-box">Both Descriptives and Frequencies give the mean. Descriptives is faster for a single summary number.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q2">
+      <div class="q-header" onclick="toggleQ('q2')">
+        <div class="q-num">2</div>
+        <div class="q-title-wrap"><div class="q-title">What is the <strong>SD of stress</strong> for students who had <strong>remedial teaching</strong>? <em>(3 decimal places)</em></div><div class="q-meta">Dataset 1 · subgroup filter required</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-green" style="margin-bottom:12px;display:inline-block">Split File + Descriptives</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Data → Split File → "Organize output by groups" → move <strong>remedial</strong> variable → OK</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Analyze → Descriptive Statistics → Descriptives → move <strong>stress</strong> variable → OK</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Find the "had remedial teaching" group in output → read <strong>Std. Deviation</strong> to 3 decimal places</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt"><strong>TURN OFF Split File:</strong> Data → Split File → "Analyze all cases" → OK</div></div>
+        </div>
+        <div class="tip-box">Alternative: Data → Select Cases → If: remedial = 1 → run Descriptives on stress. Same result.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q3">
+      <div class="q-header" onclick="toggleQ('q3')">
+        <div class="q-num">3</div>
+        <div class="q-title-wrap"><div class="q-title">What is the mean grade for students with <strong>havo education AND no remedial teaching</strong>? <em>(2 dp)</em></div><div class="q-meta">Dataset 1 · two simultaneous conditions</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-amber" style="margin-bottom:12px;display:inline-block">Select Cases — compound If condition</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Check value labels first: right-click the education variable in Variable View to see which number = havo</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Data → Select Cases → If condition is satisfied → If... → type e.g. <span class="code-inline">education = 2 &amp; remedial = 0</span></div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Continue → OK → run Descriptives on the grade variable → read mean</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Turn off: Data → Select Cases → All cases → OK</div></div>
+        </div>
+        <div class="tip-box">You cannot use Split File for two simultaneous conditions. The &amp; operator means BOTH must be true at the same time.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q4">
+      <div class="q-header" onclick="toggleQ('q4')">
+        <div class="q-num">4</div>
+        <div class="q-title-wrap"><div class="q-title">How many students scored <strong>above 5 on both geography AND history</strong>? <em>(0 decimal places)</em></div><div class="q-meta">Dataset 2 · 80 students · two exam scores</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-coral" style="margin-bottom:12px;display:inline-block">Select Cases → count Valid N</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Data → Select Cases → If condition is satisfied → If...</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Type: <span class="code-inline">geography > 5 &amp; history > 5</span> → Continue → OK</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Analyze → Descriptive Statistics → Frequencies → any variable → OK → read <strong>Valid N</strong></div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Turn off Select Cases afterwards</div></div>
+        </div>
+        <div class="tip-box">After selecting, Valid N at the top of any frequency table = your count. Report as a whole number.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q5">
+      <div class="q-header" onclick="toggleQ('q5')">
+        <div class="q-num">5</div>
+        <div class="q-title-wrap"><div class="q-title">What is the <strong>z-score for geography</strong> of participant with ID number 22? <em>(5 decimal places)</em></div><div class="q-meta">Dataset 2</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-purple" style="margin-bottom:12px;display:inline-block">Descriptives → Save standardised values</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Analyze → Descriptive Statistics → <strong>Descriptives</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move <strong>geography</strong> into Variable(s)</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Tick <strong>"Save standardized values as variables"</strong> checkbox → OK</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Go to Data View → find column <strong>Zgeography</strong></div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Find row where ID = 22 → read Z value. To show 5 decimals: Variable View → Zgeography → set Decimals to 5</div></div>
+        </div>
+        <div class="tip-box">Z-scores appear in Data View only — nothing extra in Output Viewer. Always increase decimal places in Variable View before reading the answer.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q6">
+      <div class="q-header" onclick="toggleQ('q6')">
+        <div class="q-num">6</div>
+        <div class="q-title-wrap"><div class="q-title">What is the <strong>mean duration of guidance for parents with ADHD children</strong>? <em>(2 decimal places)</em></div><div class="q-meta">Dataset 3 · guidance duration by problem type</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-blue" style="margin-bottom:12px;display:inline-block">Compare Means</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Analyze → Compare Means → <strong>Means</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move <strong>duration</strong> to Dependent List · move <strong>problem_type</strong> to Independent List</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click OK → find the ADHD row → read Mean to 2 decimal places</div></div>
+        </div>
+        <div class="tip-box">Compare Means gives all group means in one table — more efficient than Split File for this type of question.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q7">
+      <div class="q-header" onclick="toggleQ('q7')">
+        <div class="q-num">7</div>
+        <div class="q-title-wrap"><div class="q-title">Recode duration into 3 categories (1–10, 11–20, 21–30). What <strong>% of the 11–20 month group had a child with ASD</strong>? <em>(1 dp)</em></div><div class="q-meta">Dataset 3 · recode then crosstab</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-teal" style="margin-bottom:12px;display:inline-block">Recode → Crosstabs (Row %)</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Transform → Recode into Different Variables → move <strong>duration</strong> → name new variable <span class="code-inline">duration_cat</span> → click Change</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Old and New Values → Range: 1 through 10 → New value: 1 → Add</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Range: 11 through 20 → New value: 2 → Add</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Range: 21 through 30 → New value: 3 → Add → Continue → OK</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Analyze → Descriptive Statistics → <strong>Crosstabs</strong> → duration_cat in Rows · problem_type in Columns</div></div>
+          <div class="step"><div class="step-n">6</div><div class="step-txt">Cells → tick <strong>Row percentages</strong> → Continue → OK</div></div>
+          <div class="step"><div class="step-n">7</div><div class="step-txt">Find Row 2 (category 2 = 11–20 months) → find the ASD column → read row % to 1 decimal place</div></div>
+        </div>
+        <div class="tip-box">Row % = "of all people in the 11–20 month group, what % had ASD?" — read carefully: this is row %, not column %. Don't mix them up.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q8">
+      <div class="q-header" onclick="toggleQ('q8')">
+        <div class="q-num">8</div>
+        <div class="q-title-wrap"><div class="q-title">What value of the math test <strong>belongs to the 25th percentile</strong> for Dutch children? <em>(0 dp)</em></div><div class="q-meta">Dataset 4 · Dutch vs non-Dutch children</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-green" style="margin-bottom:12px;display:inline-block">Split File + Frequencies → Percentiles</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Data → Split File → Organize by groups → move <strong>nationality</strong> → OK</div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Analyze → Descriptive Statistics → Frequencies → move <strong>math test</strong> variable</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Statistics → Percentile Values → tick "Percentiles" → type <strong>25</strong> → Add → Continue → OK</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Find the Dutch group in output → read value next to Percentile 25 → report as whole number</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Turn off Split File</div></div>
+        </div>
+        <div class="tip-box">This asks "what score = the 25th percentile?" → Frequencies → Percentiles. The reverse direction (Q9) uses Rank Cases.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q9">
+      <div class="q-header" onclick="toggleQ('q9')">
+        <div class="q-num">9</div>
+        <div class="q-title-wrap"><div class="q-title">Which <strong>percentile does the IQ score of participant ID 35</strong> belong to? <em>(0 dp)</em></div><div class="q-meta">Dataset 4</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-amber" style="margin-bottom:12px;display:inline-block">Rank Cases → Fractional rank %</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Transform → <strong>Rank Cases</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move <strong>IQ</strong> variable into Variable(s)</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Click <strong>Rank Types</strong> → tick <strong>Fractional rank as %</strong> → Continue</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click OK → new variable <strong>PIQSCORE</strong> appears in Data View</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Find row where ID = 35 → read percentile value → round to 0 decimal places</div></div>
+        </div>
+        <div class="warn-inline">Q8 = "what score is the 25th percentile?" → Frequencies. Q9 = "what percentile is this score?" → Rank Cases. These are opposite directions — mixing them up is the most common error on this exam.</div>
+      </div>
+    </div>
+
+    <div class="q-card" id="q10">
+      <div class="q-header" onclick="toggleQ('q10')">
+        <div class="q-num">10</div>
+        <div class="q-title-wrap"><div class="q-title">Test the difference on the Dutch language test between Dutch and non-Dutch. What is the <strong>t-score</strong>? <em>(3 dp)</em></div><div class="q-meta">Dataset 4</div></div>
+        <div class="q-chevron">▼</div>
+      </div>
+      <div class="q-body">
+        <span class="badge b-red" style="margin-bottom:12px;display:inline-block">Independent Samples T-test</span>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div class="step-txt">Analyze → Compare Means → <strong>Independent Samples T-test</strong></div></div>
+          <div class="step"><div class="step-n">2</div><div class="step-txt">Move <strong>Dutch language test</strong> score into Test Variable(s)</div></div>
+          <div class="step"><div class="step-n">3</div><div class="step-txt">Move <strong>nationality</strong> variable into Grouping Variable</div></div>
+          <div class="step"><div class="step-n">4</div><div class="step-txt">Click <strong>Define Groups</strong> → enter group codes (e.g. 1 = Dutch, 2 = non-Dutch) → Continue → OK</div></div>
+          <div class="step"><div class="step-n">5</div><div class="step-txt">Check <strong>Levene's Test</strong>: Sig. &gt; .05 → top row · Sig. &lt; .05 → bottom row → report <strong>t</strong> to 3 decimal places</div></div>
+        </div>
+        <div class="tip-box">Always check Levene's first — it determines which row to read. Report t (not F, not p). t can be negative — include the sign. These groups are different people so it is independent (not paired).</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ PANEL 4: CHEATSHEET ═══════════ -->
+<div id="cheat" class="panel">
+  <p class="panel-intro">The pre-analysis checklist from Guide Set 2, the 5 most common mistakes, the output location table, and the keyword lookup — all in one place.</p>
+
+  <div class="cheat-section">
+    <div class="cheat-title">Pre-analysis checklist (from Guide Set 2)</div>
+    <div class="checklist">
+      <div class="check-item"><div class="check-icon"></div><div><strong>Recode or Compute?</strong> — Check Data View for the new variable column (not Output Viewer)</div></div>
+      <div class="check-item"><div class="check-icon"></div><div><strong>Running a t-test?</strong> — Run Explore FIRST to check normality (Shapiro-Wilk)</div></div>
+      <div class="check-item"><div class="check-icon"></div><div><strong>Independent t-test?</strong> — Always check Levene's test before reading the t value</div></div>
+      <div class="check-item"><div class="check-icon"></div><div><strong>Used Split File or Select Cases?</strong> — Turn it OFF before the next analysis</div></div>
+      <div class="check-item"><div class="check-icon"></div><div><strong>Crosstabs with Chi-Square?</strong> — Check that all expected cell counts are ≥ 5</div></div>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-title">The 5 most common exam mistakes</div>
+    <div class="danger-list">
+      <div class="danger-item"><div class="danger-icon">!</div><div class="danger-txt"><strong>Forgetting to turn Split File off.</strong> Every analysis stays split until you go Data → Split File → Analyze all cases. Always mention this in your exam answer.</div></div>
+      <div class="danger-item"><div class="danger-icon">!</div><div class="danger-txt"><strong>Recoding into the Same Variable.</strong> Always choose "Different Variables". Recoding into the same variable permanently destroys the original data.</div></div>
+      <div class="danger-item"><div class="danger-icon">!</div><div class="danger-txt"><strong>Looking in Output Viewer for Recode / Compute / Rank Cases results.</strong> These three procedures only show output in Data View. Nothing appears in Output Viewer.</div></div>
+      <div class="danger-item"><div class="danger-icon">!</div><div class="danger-txt"><strong>Mixing up Q8 vs Q9 direction.</strong> "What score = the 25th percentile?" → Frequencies → Percentiles. "What percentile = this score?" → Rank Cases → Fractional rank %.</div></div>
+      <div class="danger-item"><div class="danger-icon">!</div><div class="danger-txt"><strong>Ignoring Levene's test in the t-test.</strong> Sig. &gt; .05 → top row. Sig. &lt; .05 → bottom row. Report t value, not the F from Levene's. Never skip this step.</div></div>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-title">Where does the output appear?</div>
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <table>
+        <thead><tr><th>Procedure</th><th>Output location</th></tr></thead>
+        <tbody>
+          <tr><td>Frequencies</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Descriptives</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Explore</td><td>Output Viewer ✓ (with plots)</td></tr>
+          <tr><td>Z-scores (save standardised)</td><td>Output Viewer + <strong>Data View</strong> (Z column)</td></tr>
+          <tr><td>Compare Means</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Independent T-test</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Paired T-test</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Crosstabs</td><td>Output Viewer ✓</td></tr>
+          <tr><td>Case Summaries</td><td>Output Viewer ✓</td></tr>
+          <tr class="danger-row"><td>Recode into Different Variables</td><td>Data View ONLY — nothing in Output Viewer!</td></tr>
+          <tr class="danger-row"><td>Compute Variable</td><td>Data View ONLY — nothing in Output Viewer!</td></tr>
+          <tr class="danger-row"><td>Rank Cases</td><td>Data View ONLY — nothing in Output Viewer!</td></tr>
+          <tr class="danger-row"><td>Count Values Within Cases</td><td>Data View ONLY — nothing in Output Viewer!</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="cheat-section">
+    <div class="cheat-title">Keyword → procedure lookup</div>
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:8px; overflow:hidden;">
+      <table>
+        <thead><tr><th>Question says…</th><th>Use this procedure</th></tr></thead>
+        <tbody>
+          <tr><td>"mean / SD for group X"</td><td>Split File + Descriptives</td></tr>
+          <tr><td>"mean for X and Y simultaneously"</td><td>Select Cases with compound If</td></tr>
+          <tr><td>"how many scored above X on both tests"</td><td>Select Cases → var1 &gt; X &amp; var2 &gt; X → count Valid N</td></tr>
+          <tr><td>"z-score of participant ID X"</td><td>Descriptives → tick Save standardised → read Z column in Data View</td></tr>
+          <tr><td>"what value is the Nth percentile"</td><td>Frequencies → Statistics → Percentiles</td></tr>
+          <tr><td>"which percentile does score X belong to"</td><td>Transform → Rank Cases → Fractional rank as %</td></tr>
+          <tr><td>"recode into N categories"</td><td>Transform → Recode into Different Variables</td></tr>
+          <tr><td>"compute / calculate a total score"</td><td>Transform → Compute Variable → SUM() or MEAN()</td></tr>
+          <tr><td>"test the difference" / "t-score" / "independent groups"</td><td>Independent Samples T-test → check Levene's first</td></tr>
+          <tr><td>"before and after" / "same people measured twice"</td><td>Paired Samples T-test</td></tr>
+          <tr><td>"check normality" / "test assumptions"</td><td>Analyze → Descriptive Stats → Explore</td></tr>
+          <tr><td>"percentage within [category]" / "cross-tabulation"</td><td>Crosstabs → Cells → Row % or Column %</td></tr>
+          <tr><td>"compare averages per group"</td><td>Analyze → Compare Means → Means</td></tr>
+          <tr><td>"how many symptoms per participant"</td><td>Transform → Count Values Within Cases</td></tr>
+          <tr><td>"list individual scores per participant"</td><td>Analyze → Reports → Case Summaries</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="final-tip">
+    <strong>Tonight's plan:</strong> Tab 3 — cover the steps, try to recall the procedure for each question, then reveal. Do Q7 (recode + crosstabs) and Q9 (rank cases) twice — they're the trickiest. Tab 1 key distinctions panel has everything you need to tell paired from independent and explore from frequencies. You have all of this. 🎓
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleQ(id) {
+  const card = document.getElementById(id);
+  const body = card.querySelector('.q-body');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.q-card').forEach(c => {
+    c.classList.remove('open');
+    c.querySelector('.q-body').classList.remove('open');
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    body.classList.add('open');
+    setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 10);
+  }
+}
+</script>
+</body>
+</html>
